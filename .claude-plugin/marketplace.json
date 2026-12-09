@@ -10,21 +10,6 @@
       "description": "浏览器自动化：优先 playwright-cli，可接管已登录浏览器"
     },
     {
-      "name": "diagram-design",
-      "source": "./skills/diagram-design",
-      "description": "生成架构图、流程图、数据可视化等（HTML/SVG/PNG）"
-    },
-    {
-      "name": "find-skills",
-      "source": "./skills/find-skills",
-      "description": "发现并安装可用的 agent skills"
-    },
-    {
-      "name": "playwright-cli",
-      "source": "./skills/playwright-cli",
-      "description": "用 Playwright 自动化浏览器、测试网页与 Playwright 测试"
-    },
-    {
       "name": "replicate-web-ui",
       "source": "./skills/replicate-web-ui",
       "description": "复刻网页 UI 为可用的静态页面"
