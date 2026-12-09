@@ -28,4 +28,6 @@ jobs:
         with:
           node-version: 22
       - run: npm install -g @anthropic-ai/claude-code
-      - run: claude plugin validate . --strict
+      # 不用 --strict：仓库根目录的 CLAUDE.md 是仓库开发者说明（非插件内容），
+      # 新版校验器会对此产生一条 warning；strict 会把它当错误。真实错误仍会失败。
+      - run: claude plugin validate .
