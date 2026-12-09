@@ -1,0 +1,21 @@
+{
+  "name": "hyglgithub-skills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "hyglgithub 的 Claude Code 技能合集",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hyglgithub/skills"
+  },
+  "license": "MIT",
+  "scripts": {
+    "sync-version": "node scripts/sync-plugin-version.mjs",
+    "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
+    "check": "npm run check-frontmatter && npm run check-plugin-version"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

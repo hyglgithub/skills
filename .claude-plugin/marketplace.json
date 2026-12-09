@@ -1,0 +1,18 @@
+{
+  "name": "hyglgithub",
+  "owner": {
+    "name": "hyglgithub",
+    "url": "https://github.com/hyglgithub"
+  },
+  "description": "hyglgithub 的 Claude Code 技能合集",
+  "plugins": [
+    {
+      "name": "hyglgithub-skills",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "hyglgithub 的 Claude Code 技能合集：代码审查、提交规范等",
+      "category": "engineering",
+      "keywords": ["skills", "claude-code", "engineering"]
+    }
+  ]
+}
