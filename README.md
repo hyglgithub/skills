@@ -16,4 +16,3 @@ claude plugin update hyglgithub-skills@hyglgithub -s user
 # 重启会话
 ```
 
-<!-- update-test-20261209 -->
