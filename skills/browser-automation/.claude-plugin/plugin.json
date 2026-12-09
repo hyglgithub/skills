@@ -1,0 +1,4 @@
+{
+  "name": "browser-automation",
+  "description": "浏览器自动化：优先 playwright-cli，可接管已登录浏览器"
+}
