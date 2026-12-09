@@ -1,11 +1,11 @@
 ---
 name: browser-automation
-description: "Browser automation on this machine, playwright-cli first. Probe for a running, attachable Chrome/Edge first (DevToolsActivePort + live port) and attach to use the user's login state — opening a new browser is the fallback. Supports human+agent baton-passing: pause and hand back for logins, CAPTCHAs, SMS/QR verification or payments. MCP and the CDP broker are optional. Use for navigating, clicking, forms, JS, screenshots, scraping, testing, debugging; 浏览器自动化、控制 Chrome/Edge、网页截图、抓取页面."
+description: "Browser automation on this machine, playwright-cli first. Probe for a running, attachable Chrome/Edge first (DevToolsActivePort + live port) and attach to use the user's login state — opening a new browser is the fallback. Supports human+agent baton-passing: pause and hand back for logins, CAPTCHAs, SMS/QR verification or payments. An optional CDP broker covers raw CDP. Use for navigating, clicking, forms, JS, screenshots, scraping, testing, debugging; 浏览器自动化、控制 Chrome/Edge、网页截图、抓取页面."
 ---
 
 # Browser Automation
 
-`playwright-cli` first; MCP / CDP broker only when already set up or for raw CDP. Helpers live in `scripts/`.
+`playwright-cli` first; use the CDP broker only for raw CDP. Helpers live in `scripts/`.
 
 ## 1. Pick the browser — probe first, never open blindly
 
@@ -105,10 +105,8 @@ with sync_playwright() as p:
 | attach refused, port dead | Stale DevToolsActivePort — treat as not attachable |
 | login / CAPTCHA / SMS blocks | Human-only — pause, tell user, re-read state after |
 | page changed under you | User used the tab — re-read snapshot before acting |
-| MCP times out / Edge MCP missing | Use `playwright-cli attach`; restart Claude Code |
 | broker fails | Not running — start it (appendix) |
 
-## Appendix — optional MCP / CDP broker
+## Appendix — optional CDP broker
 
-- MCP: `mcp__chrome-devtools__*` / `mcp__chrome-devtools-edge__*` (Edge wrapper: `scripts/edge-devtools-mcp.py`). Use when already connected: `list_pages` → `take_snapshot` → click/fill by `uid` → `evaluate_script`; also Lighthouse/perf/emulation/memory.
 - Broker (raw CDP): `python ~/.claude/skills/browser-automation/scripts/cdp_broker.py -b edge`, then `python ~/.claude/skills/browser-automation/scripts/cdp.py -b edge pages` or `.../cdp.py -b edge --target <host> eval "document.title"`. One broker per browser; stop via `taskkill //PID <pid> //F`.
